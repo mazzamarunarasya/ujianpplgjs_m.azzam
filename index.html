@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>UjianDPkPPLG</title>
+</head>
+<body>
+
+<script>
+const HARGA = 5000;
+
+let orang = parseInt(prompt("Masukkan jumlah pembeli"));
+let pendapatan = 0;
+let kecil = 0;
+let besar = 0;
+
+console.log("==== TABEL TRANSAKSI ====");
+
+for (let urut = 1; urut <= orang; urut++) {
+
+  let buku = parseInt(prompt("Masukkan jumlah buku pembeli ke-" + urut));
+  let bayar;
+  let labelDiskon = "tidak mendapatkan diskon";
+
+  if (buku > 200) {
+    bayar =
+      (100 * HARGA * 0.93) +
+      (100 * HARGA * 0.83) +
+      ((buku - 200) * HARGA * 0.73);
+    labelDiskon = "Diskon besar";
+    besar++;
+
+  } 
+  
+  else if (buku > 100) {
+    bayar =
+      (100 * HARGA * 0.95) +
+      ((buku - 100) * HARGA * 0.85);
+    labelDiskon = "Diskon kecil";
+    kecil++;
+
+  } 
+  
+  else {
+    bayar = buku * HARGA;
+  }
+
+  pendapatan += bayar;
+
+  console.log("Pembeli ke-" + urut);
+  console.log("Jenis Diskon : " + labelDiskon);
+  console.log("Jumlah Buku : " + buku);
+  console.log("Total Harga : " + bayar);
+}
+
+let rata = orang ? pendapatan / orang : 0;
+
+console.log("======= REKAPAN =======");
+console.log("Total pendapatan :" + pendapatan);
+console.log("Rata-rata:" + rata);
+console.log("Pembeli Diskon kecil : " + kecil);
+console.log("Pembeli Diskon besar : " + besar);
+</script>
+
+</body>
+</html>
